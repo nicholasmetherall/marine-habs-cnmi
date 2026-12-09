@@ -135,7 +135,7 @@ def mask_land(
     Returns:
         Dataset: Masked dataset
     """
-    land = (ds.mndwi).squeeze() < -0.2
+    land = (ds.mndwi).squeeze() < 0.15
     # mask = mask_cleanup(land, [["dilation", 5], ["erosion", 5]])
     mask = land
 
@@ -169,7 +169,7 @@ def mask_surf(
 def mask_deeps(
     ds: Dataset,
     ds_to_mask: Dataset | None = None,
-    threshold: float = -0.08,
+    threshold: float = 0.43,
     return_mask: bool = False,
 ) -> Dataset:
     """Masks out deep water pixels based on the natural log of the blue/green
